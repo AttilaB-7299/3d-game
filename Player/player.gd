@@ -51,24 +51,21 @@ func _ready() -> void:
 func _input(event):
 	if state_machine.current_state.state_name == "inventory":
 		return
-	#if event is InputEventMouseMotion:
-		#rotate_y(deg_to_rad(-event.relative.x * sens))
-		#pivot.rotate_x(deg_to_rad(-event.relative.y * sens))
-		#pivot.rotation.x = clamp(pivot.rotation.x, deg_to_rad(-90), deg_to_rad(45))
+	
 	if Input.is_action_just_pressed("ability 1"):
-		#var fireball = null
-		#for i in get_tree().current_scene.get_children():
-			#if i is Fireball:
-				#fireball = i
-				#break
-		var fireball = get_node_or_null("Fireball")
+		var fireball = null
+		for i in get_tree().current_scene.get_children():
+			if i is Fireball:
+				fireball = i
+				break
+		#var fireball = get_node_or_null("Fireball")
 		var mouse_pos = get_viewport().get_mouse_position()
 		var aim_dir = REALCamera.project_ray_normal(mouse_pos)
 		
 		if fireball == null:
 			fireball = FIREBALL_SCENE.instantiate()
 			get_tree().current_scene.add_child(fireball)
-			fireball.global_position =  spawn_point.global_position#+ Vector3(0, 1, 0).rotated(Vector3.UP, deg_to_rad(pivot.rotation.y))#REALCamera.global_position + (aim_dir * 1.0)
+			fireball.global_position =  spawn_point.global_position
 
 		fireball.launch(aim_dir)
 		fireball.timer.start()
@@ -85,7 +82,6 @@ func _physics_process(_delta: float) -> void:
 		get_tree().paused = true
 	dev_controls._physics_process(_delta)
 	move_and_slide()
-	#printerr(fireball.timer.time_left)
 
 
 # This function should be called in a State
