@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://u4268hs8gbfe" path="res://Dev/dev_controls.gd" id="1_dm7nj"]
 [ext_resource type="Script" uid="uid://bwhlp01lh32cj" path="res://Player/player.gd" id="1_s0eop"]
-[ext_resource type="PackedScene" uid="uid://ccptbgtlxn2n" path="res://Player/player_camera.tscn" id="3_ijhft"]
 [ext_resource type="Script" uid="uid://dqvnmyegmjr7a" path="res://Components/state_machine.gd" id="6_a2f3d"]
 [ext_resource type="Script" uid="uid://dxo7ihxvvq072" path="res://Player/States/idle_state.gd" id="7_nqd48"]
 [ext_resource type="Script" uid="uid://btq6hpluy6hqf" path="res://Player/States/walk_state.gd" id="8_8nb7r"]
@@ -18,6 +17,8 @@
 [ext_resource type="Script" uid="uid://bu8foyn0ppobj" path="res://Components/health_component.gd" id="17_8sa4y"]
 [ext_resource type="Script" uid="uid://by2kl8xdwu0hs" path="res://Components/hitbox_component.gd" id="18_3nb2p"]
 [ext_resource type="Script" uid="uid://coh4h88ophj2g" path="res://Components/attackbox_component.gd" id="19_d7xyo"]
+[ext_resource type="PackedScene" uid="uid://buxkqih0t8ytc" path="res://UI/Menu/Crosshair.tscn" id="19_evw08"]
+[ext_resource type="PackedScene" uid="uid://dwf0ts2umha1c" path="res://Player/Camera.tscn" id="19_roy6y"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2k3eg"]
 size = Vector3(2.8665955, 2.0572662, 2.5766754)
@@ -40,11 +41,6 @@ shape = SubResource("BoxShape3D_2k3eg")
 [node name="blockbench_export" parent="." unique_id=470687339 instance=ExtResource("11_8nb7r")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 script = ExtResource("12_wqc1t")
-
-[node name="PlayerCamera" parent="." unique_id=1482453457 node_paths=PackedStringArray("player") instance=ExtResource("3_ijhft")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.022306621, 7.3157086, 0.43068147)
-player = NodePath("..")
-fov_change_speed = 3
 
 [node name="StateMachine" type="Node" parent="." unique_id=184899213 node_paths=PackedStringArray("parent", "initial_state")]
 script = ExtResource("6_a2f3d")
@@ -79,28 +75,8 @@ state_name = "attack"
 script = ExtResource("11_dm7nj")
 state_name = "inventory"
 
-[node name="HotBar" parent="." unique_id=1252577093 node_paths=PackedStringArray("player") instance=ExtResource("13_wqc1t")]
-player = NodePath("..")
-
-[node name="HealthBar" parent="." unique_id=317919888 node_paths=PackedStringArray("health_component") instance=ExtResource("15_3mea3")]
-health_component = NodePath("../HealthComponent")
-
 [node name="DevControls" type="Node" parent="." unique_id=1463657231]
 script = ExtResource("1_dm7nj")
-
-[node name="HiddenInv" type="Node" parent="." unique_id=986523021]
-script = ExtResource("16_7v5gs")
-size = 27
-metadata/_custom_type_script = "uid://w2px26tjuyrr"
-
-[node name="HotbarInv" type="Node" parent="." unique_id=707580504]
-script = ExtResource("16_7v5gs")
-size = 9
-metadata/_custom_type_script = "uid://w2px26tjuyrr"
-
-[node name="HealthComponent" type="Node" parent="." unique_id=2134129325]
-script = ExtResource("17_8sa4y")
-metadata/_custom_type_script = "uid://bu8foyn0ppobj"
 
 [node name="HitBoxComponent" type="Area3D" parent="." unique_id=1842740715 node_paths=PackedStringArray("health_component")]
 collision_layer = 2
@@ -124,5 +100,36 @@ metadata/_custom_type_script = "uid://coh4h88ophj2g"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7355213, -2.0057423)
 shape = SubResource("BoxShape3D_evw08")
 
-[connection signal="die" from="HealthComponent" to="." method="_on_health_component_die"]
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=460760613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4, -3.345677)
+
+[node name="Crosshair" parent="." unique_id=1691923752 instance=ExtResource("19_evw08")]
+
+[node name="HotbarInv" type="Node" parent="." unique_id=707580504]
+script = ExtResource("16_7v5gs")
+size = 9
+metadata/_custom_type_script = "uid://w2px26tjuyrr"
+
+[node name="HiddenInv" type="Node" parent="." unique_id=986523021]
+script = ExtResource("16_7v5gs")
+size = 27
+metadata/_custom_type_script = "uid://w2px26tjuyrr"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2134129325]
+script = ExtResource("17_8sa4y")
+metadata/_custom_type_script = "uid://bu8foyn0ppobj"
+
+[node name="HealthBar" parent="." unique_id=317919888 node_paths=PackedStringArray("health_component") instance=ExtResource("15_3mea3")]
+health_component = NodePath("../HealthComponent")
+
+[node name="HotBar" parent="." unique_id=1252577093 node_paths=PackedStringArray("player") instance=ExtResource("13_wqc1t")]
+player = NodePath("..")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=343221335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+
+[node name="Camera" parent="." unique_id=1526583263 node_paths=PackedStringArray("target") instance=ExtResource("19_roy6y")]
+target = NodePath("../Marker3D")
+
 [connection signal="area_entered" from="HitBoxComponent" to="." method="_on_hit_box_area_entered"]
+[connection signal="die" from="HealthComponent" to="." method="_on_health_component_die"]

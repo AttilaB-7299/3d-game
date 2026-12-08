@@ -8,7 +8,7 @@ extends Control
 # 	pass
 
 func _on_play_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Test/NewerERWorld.tscn")
+	get_tree().change_scene_to_file("res://Test/thisworld.tscn")
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()

@@ -10,10 +10,10 @@ var direction : Vector3
 var camera_basis : Basis
 var speed : float
 var thrown : bool
-var current_speed := 0.0
+var current_speed : float
 #var player : Player
 @export var velocity := 0
-@export var deceleration := 5.0
+var deceleration : float
 var move_direction: Vector3 = Vector3.ZERO
 
 func _init():
@@ -27,22 +27,25 @@ func _init():
 		csg.material = material
 		csg.radius = size
 		csg.bake_collision_shape()
+		csg.collision_layer = 0
+		csg.set_collision_layer_value(5, true)
+		csg.set_collision_layer_value(4, true)
 	else:
 		var csg = CSGSphere3D.new()
 		var material = preload("res://Test/terrain.material")
 		csg.material = material
 		#csg.radius = size +3
 		#csg.bake_collision_shape()
-		#csg.
 		
 	
 func _ready() -> void:
-	
 	pass # Replace with function body.
 
 func launch(dir: Vector3) -> void:
 	move_direction = dir.normalized()
-	current_speed = projectileRange
+	current_speed = speed
+	#global_position.y = 0.0
+	#global_position.z = 3.0
 	thrown = true
 
 func _sendProjectile(delta: float) -> void:

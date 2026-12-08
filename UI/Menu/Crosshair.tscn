@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://buxkqih0t8ytc"]
+
+[node name="Crosshair" type="Control" unique_id=1691923752]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1072.0
+offset_bottom = -568.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=1011409746]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 25.0
+offset_right = 55.0
+offset_bottom = 55.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=698853078]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=2121616345]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Crosshair" type="Control" parent="CanvasLayer/CenterContainer" unique_id=6074943]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Horizontal" type="ColorRect" parent="CanvasLayer/CenterContainer/Crosshair" unique_id=1120949193]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -1.0
+offset_right = 8.0
+offset_bottom = 1.0
+mouse_filter = 2
+
+[node name="Vertical" type="ColorRect" parent="CanvasLayer/CenterContainer/Crosshair" unique_id=759680863]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -8.0
+offset_right = 1.0
+offset_bottom = 8.0

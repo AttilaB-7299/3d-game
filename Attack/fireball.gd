@@ -1,6 +1,6 @@
+class_name Fireball
 extends Attack
 @onready var timer: Timer = $Timer
-
 func _ready() -> void:
 	damage = 3.0
 	size = 3.0
@@ -9,12 +9,13 @@ func _ready() -> void:
 	projectileRange = 15
 	isAOE = false
 	timer.autostart = true
-	speed = 600
+	speed = 10
+	#current_speed = 0.0
+	deceleration = 1.0
 	await timer.ready
 	timer.start()
+	#global_position.y += 300
 	pass 
-#func instantiate():
-	#_init()
 func time_left():
 	return timer.time_left
 func _on_timer_timeout() -> void:

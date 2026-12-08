@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://uxs3m7phqff7" path="res://Enemy/enemy_health_bar.tscn" id="7_jd4ap"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xeo28"]
-size = Vector3(2, 3.901172, 1)
+size = Vector3(2.7648926, 3.901172, 2.2668457)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_vm0tb"]
 radius = 7.3336196
@@ -65,9 +65,9 @@ script = ExtResource("5_d2k2y")
 health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://by2kl8xdwu0hs"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBoxComponent" unique_id=137196883]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08886713, 1.950586, 0)
-shape = SubResource("BoxShape3D_xeo28")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBoxComponent" unique_id=1911687740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.219969, 0)
+shape = SubResource("SphereShape3D_vso2s")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1370151948]
 script = ExtResource("6_jd4ap")
