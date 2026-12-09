@@ -84,7 +84,7 @@ func _on_attack_box_component_hitbox_exited(_hitbox: HitBoxComponent) -> void:
 	else:
 		current_state = States.IDLE
 
-func _on_attack_box_component_attack(_by: int) -> void:
+func _on_attack_box_component_attack(_by: float) -> void:
 	blockbench_export._playAnim("stab")
 
 
@@ -92,7 +92,7 @@ func _on_health_component_die() -> void:
 	print_debug("ENEMY DIED")
 	queue_free()
 
-func _on_health_component_current_health_changed(_by: int) -> void:
+func _on_health_component_current_health_changed(_by: float) -> void:
 	print_debug("ENEMY HEALTH: " + str($HealthComponent.current_health))
 
 #func _on_enter_hitbox(attackbox: AttackBoxComponent) -> void:

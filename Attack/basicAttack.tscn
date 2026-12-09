@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bh71gyyxp30ky"]
+
+[ext_resource type="Script" uid="uid://coul3xk0jxjne" path="res://Attack/attack_area.gd" id="1_ve5i5"]
+
+[node name="BasicAttack" type="Area3D" unique_id=900767516]
+collision_layer = 16
+collision_mask = 25
+script = ExtResource("1_ve5i5")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

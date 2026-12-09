@@ -1,13 +1,13 @@
 class_name HealthComponent extends Node
 
-signal current_health_changed(by: int)
-signal max_health_changed(by: int)
+signal current_health_changed(by: float)
+signal max_health_changed(by: float)
 signal die
 
-@export var max_health := 5 : set = set_max_health
+@export var max_health := 5.0 : set = set_max_health
 @onready var current_health := max_health : set = set_current_health
 
-func set_current_health(to: int):
+func set_current_health(to: float):
 	var diff := to - current_health
 	to = clamp(to, 0, max_health)
 
@@ -18,7 +18,7 @@ func set_current_health(to: int):
 		current_health_changed.emit(diff)
 		# else:
 
-func set_max_health(to: int):
+func set_max_health(to: float):
 	if to != max_health:
 		var diff := to - max_health
 		max_health = max(to, 1)
@@ -26,5 +26,3 @@ func set_max_health(to: int):
 
 		if current_health > max_health:
 			current_health = max_health
-
-

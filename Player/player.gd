@@ -11,8 +11,11 @@ class_name Player
 @onready var dev_controls: Node = $DevControls
 @onready var pivot: Node3D = $Camera
 
-#@onready var pivot: Node3D = $PlayerCamera
 @export var sens = 0.5
+@export var pitch_sensitivity: float = 0.0025
+@export var min_pitch_deg: float = -45.0
+@export var max_pitch_deg: float = 25.0
+
 @onready var hotbar = $HotBar
 @onready var health_bar = $HealthBar
 
@@ -22,7 +25,6 @@ class_name Player
 @onready var spawn_point: Marker3D = $SpawnPoint
 
 @export var item_pickup_cooldown := 0.2
-#@onready var fireball: Attack = $Fireball
 const FIREBALL_SCENE: PackedScene = preload("res://Attack/Fireball.tscn")
 
 var pivotx
@@ -36,13 +38,14 @@ var can_pickup_item := true:
 		else:
 			can_pickup_item = true
 
-
 const pause_menu = preload("res://UI/Menu/pause_menu.tscn")
 
 var mouseSensitivity := 0.1
 var rotation_x := 0.0
 var rotation_y := 0.0
 @onready var REALCamera = $Camera/SpringArm3D/Camera3D
+@onready var camera_pitch_pivot: Node3D = $Camera/SpringArm3D
+
 func _ready() -> void:
 	attackbox_component.enabled = false
 	add_to_group("player")
@@ -51,50 +54,54 @@ func _ready() -> void:
 func _input(event):
 	if state_machine.current_state.state_name == "inventory":
 		return
-	
+
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var pitch_delta: float = -event.relative.y * pitch_sensitivity
+		var min_rad: float = deg_to_rad(min_pitch_deg)
+		var max_rad: float = deg_to_rad(max_pitch_deg)
+		camera_pitch_pivot.rotation.x = clamp(camera_pitch_pivot.rotation.x + pitch_delta, min_rad, max_rad)
+
 	if Input.is_action_just_pressed("ability 1"):
-		var fireball = null
-		for i in get_tree().current_scene.get_children():
-			if i is Fireball:
-				fireball = i
-				break
-		#var fireball = get_node_or_null("Fireball")
-		var mouse_pos = get_viewport().get_mouse_position()
-		var aim_dir = REALCamera.project_ray_normal(mouse_pos)
-		
+		var screen_center: Vector2 = get_viewport().get_visible_rect().size / 2.0
+		var aim_dir: Vector3 = REALCamera.project_ray_normal(screen_center)
+
+		#var fireball: Fireball = FIREBALL_SCENE.instantiate()
+		#var fireball = null
+		#for i in get_tree().current_scene.get_children():
+			#if i is Fireball:
+				#fireball = i
+				#break
+		var fireball = get_node_or_null("Fireball")
 		if fireball == null:
 			fireball = FIREBALL_SCENE.instantiate()
+			fireball.target = spawn_point
 			get_tree().current_scene.add_child(fireball)
-			fireball.global_position =  spawn_point.global_position
+			fireball.global_position = spawn_point.global_position
 
 		fireball.launch(aim_dir)
 		fireball.timer.start()
-func _physics_process(_delta: float) -> void:	
+
+func _physics_process(_delta: float) -> void:
 	if not is_inside_tree():
 		return
 
 	if Input.is_action_just_pressed("pause game"):
-		# close inventory
 		if state_machine.current_state.state_name == "inventory":
 			state_machine.change_state("idle")
 
 		get_tree().current_scene.add_child(pause_menu.instantiate())
 		get_tree().paused = true
-	dev_controls._physics_process(_delta)
+	#dev_controls._physics_process(_delta)
 	move_and_slide()
 
-
-# This function should be called in a State
 func _handle_horazontal_movement(move_speed: float):
-	var input_dir: Vector2 = Input.get_vector("move left", "move right", "move forward", "move back")	
-	# Calculate movement direction using Camera's horizontal rotation
+	var input_dir: Vector2 = Input.get_vector("move left", "move right", "move forward", "move back")
 	var cam_yaw: float = pivot.rotation.y if pivot else 0.0
 	var direction: Vector3 = (Basis(Vector3.UP, cam_yaw) * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 
 	if direction:
 		velocity.x = direction.x * move_speed
 		velocity.z = direction.z * move_speed
-		# Smoothly turn the player to face the direction they are walking
 		var target_angle: float = atan2(-direction.x, -direction.z)
 		var dt: float = get_physics_process_delta_time()
 		rotation.y = lerp_angle(rotation.y, target_angle, 12.0 * dt)
@@ -102,13 +109,9 @@ func _handle_horazontal_movement(move_speed: float):
 		velocity.x = move_toward(velocity.x, 0.0, move_speed)
 		velocity.z = move_toward(velocity.z, 0.0, move_speed)
 
-## This function should be called in a State
 func _handle_gravity(delta: float, grav_mult):
 	velocity += get_gravity() * delta * grav_mult
-	pass
 
-
-## adds item to inventory if there is space
 func attempt_pickup_item(item: Item) -> bool:
 	print_debug("ATTEMPT")
 	if hotbarInv.attempt_add_item(item):
@@ -120,15 +123,13 @@ func attempt_pickup_item(item: Item) -> bool:
 
 	print_debug("INVENTORY FULL")
 	return false
-	
 
 func _on_health_component_die():
 	get_tree().call_deferred("reload_current_scene")
 
-
 func _on_hit_box_area_entered(area: Area3D):
-	print_debug("Area Entered")
+	#print_debug("Area Entered")
 	if area is Item:
-		if can_pickup_item: # GOD HELP ME
+		if can_pickup_item:
 			attempt_pickup_item(area)
 			can_pickup_item = false
