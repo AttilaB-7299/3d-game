@@ -11,7 +11,9 @@ class_name Enemy
 var player: Player
 var player_found = true
 
-
+func deal_damage(damage):
+	$HitBoxComponent.deal_damage(damage)
+	pass
 enum States {
 	IDLE,
 	CHASING,
@@ -40,19 +42,6 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 
-
-	# _handle_possible_state_change()
-# func _handle_possible_state_change():
-# 	if (playerFound && !inRange):
-# 		state = "chasing"
-# 		blockbench_export._playAnim("walk")
-# 	if (playerFound && inRange):
-# 		blockbench_export._playAnim("stab")
-# 	else:
-# 		state = "idle"
-# 		blockbench_export._playAnim("idle")
-
-
 func handle_idle_state():
 	blockbench_export._playAnim("idle")
 	
@@ -63,7 +52,7 @@ func handle_chasing_state(delta: float):
 	rotation.x = 0
 	position = position.move_toward(player.position, delta * speed)
 
-func handle_attacking_state(delta: float):
+func handle_attacking_state(_delta: float):
 	pass
 	# if attackbox_component.can_attack:
 	# 	blockbench_export._playAnim("stab")
@@ -85,17 +74,17 @@ func _on_no_no_zone_body_exited(body: Node3D) -> void:
 # func _on_attack_box_hit_by_hitbox(hitbox: Variant) -> void:
 # 	current_state = States.ATTACKING
 
-func _on_attack_box_component_hitbox_entered(hitbox: HitBoxComponent) -> void:
+func _on_attack_box_component_hitbox_entered(_hitbox: HitBoxComponent) -> void:
 	current_state = States.ATTACKING
 
 
-func _on_attack_box_component_hitbox_exited(hitbox: HitBoxComponent) -> void:
+func _on_attack_box_component_hitbox_exited(_hitbox: HitBoxComponent) -> void:
 	if player_found:
 		current_state = States.CHASING
 	else:
 		current_state = States.IDLE
 
-func _on_attack_box_component_attack(by: int) -> void:
+func _on_attack_box_component_attack(_by: int) -> void:
 	blockbench_export._playAnim("stab")
 
 
@@ -103,7 +92,7 @@ func _on_health_component_die() -> void:
 	print_debug("ENEMY DIED")
 	queue_free()
 
-func _on_health_component_current_health_changed(by: int) -> void:
+func _on_health_component_current_health_changed(_by: int) -> void:
 	print_debug("ENEMY HEALTH: " + str($HealthComponent.current_health))
 
 #func _on_enter_hitbox(attackbox: AttackBoxComponent) -> void:
