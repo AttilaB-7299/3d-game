@@ -65,21 +65,20 @@ func _input(event):
 		var screen_center: Vector2 = get_viewport().get_visible_rect().size / 2.0
 		var aim_dir: Vector3 = REALCamera.project_ray_normal(screen_center)
 
-		#var fireball: Fireball = FIREBALL_SCENE.instantiate()
-		#var fireball = null
-		#for i in get_tree().current_scene.get_children():
-			#if i is Fireball:
-				#fireball = i
-				#break
-		var fireball = get_node_or_null("Fireball")
-		if fireball == null:
+		var fireball = null
+		for i in get_tree().current_scene.get_children():
+			if i is Fireball:
+				fireball = i
+				break
+				
+		if fireball == null || fireball.cooldown.time_left == 0:
 			fireball = FIREBALL_SCENE.instantiate()
 			fireball.target = spawn_point
 			get_tree().current_scene.add_child(fireball)
 			fireball.global_position = spawn_point.global_position
-
-		fireball.launch(aim_dir)
-		fireball.timer.start()
+			fireball.launch(aim_dir)
+			fireball.timer.start()
+			pass
 
 func _physics_process(_delta: float) -> void:
 	if not is_inside_tree():

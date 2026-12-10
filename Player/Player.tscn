@@ -18,7 +18,7 @@
 [ext_resource type="Script" uid="uid://by2kl8xdwu0hs" path="res://Components/hitbox_component.gd" id="18_3nb2p"]
 [ext_resource type="Script" uid="uid://coh4h88ophj2g" path="res://Components/attackbox_component.gd" id="19_d7xyo"]
 [ext_resource type="PackedScene" uid="uid://buxkqih0t8ytc" path="res://UI/Menu/Crosshair.tscn" id="19_evw08"]
-[ext_resource type="PackedScene" uid="uid://dwf0ts2umha1c" path="res://Player/Camera.tscn" id="19_roy6y"]
+[ext_resource type="PackedScene" uid="uid://dwf0ts2umha1c" path="res://Player/ThirdPersonCamera.tscn" id="19_roy6y"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2k3eg"]
 size = Vector3(2.8665955, 2.0572662, 2.5766754)
@@ -128,8 +128,9 @@ player = NodePath("..")
 [node name="Marker3D" type="Marker3D" parent="." unique_id=343221335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
 
-[node name="Camera" parent="." unique_id=1526583263 node_paths=PackedStringArray("target") instance=ExtResource("19_roy6y")]
+[node name="Camera" parent="." unique_id=1526583263 node_paths=PackedStringArray("target", "player") instance=ExtResource("19_roy6y")]
 target = NodePath("../Marker3D")
+player = NodePath("..")
 
 [connection signal="area_entered" from="HitBoxComponent" to="." method="_on_hit_box_area_entered"]
 [connection signal="die" from="HealthComponent" to="." method="_on_health_component_die"]

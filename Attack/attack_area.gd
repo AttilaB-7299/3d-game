@@ -2,7 +2,7 @@ class_name DamageZone
 extends Area3D
 
 @export var damage: float #= 3.0
-@export var attack_cooldown: float = 0.0
+@export var cooldown: float = 0.0
 
 func _ready() -> void:
 	if not body_entered.is_connected(_on_body_entered):

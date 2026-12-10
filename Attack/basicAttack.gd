@@ -16,7 +16,7 @@ var current_speed: float
 var deceleration: float
 var move_direction: Vector3 = Vector3.ZERO
 var start_position: Vector3 = Vector3.ZERO
-
+var life_span: float
 func launch(dir: Vector3) -> void:
 	move_direction = dir.normalized()
 	current_speed = speed
@@ -27,10 +27,9 @@ func _sendProjectile(delta: float) -> void:
 	global_position += move_direction * current_speed * delta
 	current_speed = move_toward(current_speed, 0.0, deceleration * delta)
 
-	if projectileRange > 0.0 and global_position.distance_to(start_position) >= projectileRange:
+	if life_span <= 0 || projectileRange > 0.0 and global_position.distance_to(start_position) >= projectileRange:
 		queue_free()
 		return
-
 	if current_speed <= 0.0:
 		thrown = false
 
