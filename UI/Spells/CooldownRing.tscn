@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dbasrg3o87ixy"]
+
+[ext_resource type="Script" uid="uid://caasqn23nhcy2" path="res://UI/Spells/spell_cooldown.gd" id="1_hcjdj"]
+
+[node name="CooldownRing" type="Control" unique_id=238835247]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_hcjdj")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=968815611]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 128.0
+offset_right = 84.0
+offset_bottom = 375.39395
+mouse_filter = 2
+fill_mode = 3

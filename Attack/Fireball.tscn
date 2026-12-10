@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dkdkc12pih5un" path="res://Attack/fireball.gd" id="1_klefn"]
 [ext_resource type="PackedScene" uid="uid://bh71gyyxp30ky" path="res://Attack/basicAttack.tscn" id="2_277gb"]
+[ext_resource type="PackedScene" uid="uid://dbasrg3o87ixy" path="res://UI/Spells/CooldownRing.tscn" id="3_2irnt"]
 
 [node name="Fireball" type="Node3D" unique_id=2101515750]
 script = ExtResource("1_klefn")
@@ -15,6 +16,10 @@ wait_time = 10.0
 [node name="Cooldown" type="Timer" parent="." unique_id=1677925301]
 wait_time = 0.85
 one_shot = true
+autostart = true
+
+[node name="CooldownRing" parent="." unique_id=238835247 node_paths=PackedStringArray("timer") instance=ExtResource("3_2irnt")]
+timer = NodePath("../Cooldown")
 
 [connection signal="ready" from="Timer" to="." method="_on_timer_ready"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

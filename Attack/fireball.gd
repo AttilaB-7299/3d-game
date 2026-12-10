@@ -1,17 +1,17 @@
 class_name Fireball
 extends Attack
 
-@onready var timer: Timer = $Timer
 @onready var attack: DamageZone = $BasicAttack
 var cooldown_time = 1.0
 var target: Node3D
+@onready var cooldown: Timer = $Cooldown
+@onready var cooldown_ring: Control = $CooldownRing
 func _process(delta: float) -> void:
 	life_span = timer.time_left
-	print("COOLDOWN TIME LEFT IS " + str(cooldown.time_left))
 	if thrown:
 		_sendProjectile(delta)
 func _ready() -> void:
-	cooldown = $Cooldown
+	timer = $Timer
 	damage = 1.0
 	size = 3.0
 	element = "Fire"
@@ -29,8 +29,6 @@ func _ready() -> void:
 	attack.set_collision_mask_value(1, true)
 	
 	attack.damage = damage
-	#cooldown.wait_time = cooldown_time
-	timer.wait_time = 10.0
 	
 	if target != null:
 		global_position = target.global_position
@@ -38,8 +36,6 @@ func _ready() -> void:
 	if not timer.timeout.is_connected(_on_timer_timeout):
 		timer.timeout.connect(_on_timer_timeout)
 	makeBall()
-	#timer.start()
-	#cooldown.start()
 
 	
 func makeBall():

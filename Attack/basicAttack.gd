@@ -17,7 +17,7 @@ var deceleration: float
 var move_direction: Vector3 = Vector3.ZERO
 var start_position: Vector3 = Vector3.ZERO
 var life_span: float
-var cooldown: Timer
+var timer: Timer
 func launch(dir: Vector3) -> void:
 	move_direction = dir.normalized()
 	current_speed = speed
@@ -35,5 +35,6 @@ func _sendProjectile(delta: float) -> void:
 		thrown = false
 
 func _process(delta: float) -> void:
+	life_span = timer.time_left
 	if thrown:
 		_sendProjectile(delta)
