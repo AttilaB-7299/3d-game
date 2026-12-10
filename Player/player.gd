@@ -69,8 +69,9 @@ func _input(event):
 		for i in get_tree().current_scene.get_children():
 			if i is Fireball:
 				fireball = i
-				break
+				#break
 				
+		#if fireball == null || fireball.life_span == 0:
 		if fireball == null || fireball.cooldown.time_left == 0:
 			fireball = FIREBALL_SCENE.instantiate()
 			fireball.target = spawn_point
@@ -78,6 +79,7 @@ func _input(event):
 			fireball.global_position = spawn_point.global_position
 			fireball.launch(aim_dir)
 			fireball.timer.start()
+			fireball.cooldown.start()
 			pass
 
 func _physics_process(_delta: float) -> void:

@@ -13,7 +13,8 @@ wait_time = 10.0
 [node name="BasicAttack" parent="." unique_id=900767516 instance=ExtResource("2_277gb")]
 
 [node name="Cooldown" type="Timer" parent="." unique_id=1677925301]
-wait_time = 0.25
+wait_time = 0.85
+one_shot = true
 
 [connection signal="ready" from="Timer" to="." method="_on_timer_ready"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -17,6 +17,7 @@ var deceleration: float
 var move_direction: Vector3 = Vector3.ZERO
 var start_position: Vector3 = Vector3.ZERO
 var life_span: float
+var cooldown: Timer
 func launch(dir: Vector3) -> void:
 	move_direction = dir.normalized()
 	current_speed = speed

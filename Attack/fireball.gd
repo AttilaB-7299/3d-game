@@ -3,19 +3,20 @@ extends Attack
 
 @onready var timer: Timer = $Timer
 @onready var attack: DamageZone = $BasicAttack
-@onready var cooldown: Timer = $Cooldown
-
+var cooldown_time = 1.0
 var target: Node3D
 func _process(delta: float) -> void:
 	life_span = timer.time_left
+	print("COOLDOWN TIME LEFT IS " + str(cooldown.time_left))
 	if thrown:
 		_sendProjectile(delta)
 func _ready() -> void:
+	cooldown = $Cooldown
 	damage = 1.0
 	size = 3.0
 	element = "Fire"
 	form = "Ball"
-	projectileRange = 50.0
+	projectileRange = 100.0
 	isAOE = false
 	speed = 40.0
 	deceleration = 1.0
@@ -28,7 +29,7 @@ func _ready() -> void:
 	attack.set_collision_mask_value(1, true)
 	
 	attack.damage = damage
-	cooldown.wait_time = 1.0
+	#cooldown.wait_time = cooldown_time
 	timer.wait_time = 10.0
 	
 	if target != null:
