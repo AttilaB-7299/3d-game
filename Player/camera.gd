@@ -1,7 +1,7 @@
 extends Node3D
 
 @export var target: Node3D
-@export var camera_distance: float = 7.5
+@export var camera_distance: float = 15
 @export var follow_speed: float = 12.0
 @export var vertical_lag_speed: float = 8.0
 @export var mouse_sensitivity: float = 0.0025
