@@ -56,10 +56,13 @@ func _input(event):
 		return
 
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		var pitch_delta: float = -event.relative.y * pitch_sensitivity
-		var min_rad: float = deg_to_rad(min_pitch_deg)
-		var max_rad: float = deg_to_rad(max_pitch_deg)
-		camera_pitch_pivot.rotation.x = clamp(camera_pitch_pivot.rotation.x + pitch_delta, min_rad, max_rad)
+		#only apply pitch to spring arm in third-person mode
+		var camera_node: Node3D = pivot
+		if camera_node and camera_node.first_person_mode == false:
+			var pitch_delta: float = -event.relative.y * pitch_sensitivity
+			var min_rad: float = deg_to_rad(min_pitch_deg)
+			var max_rad: float = deg_to_rad(max_pitch_deg)
+			camera_pitch_pivot.rotation.x = clamp(camera_pitch_pivot.rotation.x + pitch_delta, min_rad, max_rad)
 
 	if Input.is_action_just_pressed("ability 1"):
 		var screen_center: Vector2 = get_viewport().get_visible_rect().size / 2.0
