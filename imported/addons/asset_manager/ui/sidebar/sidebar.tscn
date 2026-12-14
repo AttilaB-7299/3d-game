@@ -13,4 +13,4 @@ allow_rmb_select = true
 hide_root = true
 select_mode = 1
 
-[node name="TypeContextMenu" type="PopupMenu" parent="."]
+[node name="TypeContextMenu" type="PopupMenu" parent="." unique_id=84334025]

@@ -6,19 +6,19 @@
 [ext_resource type="PackedScene" uid="uid://befx1hxq27fy7" path="res://imported/addons/asset_manager/ui/sidebar/sidebar.tscn" id="4_hv5vg"]
 [ext_resource type="PackedScene" uid="uid://bbd2q7dp28pfk" path="res://imported/addons/asset_manager/ui/grid/grid.tscn" id="5_ogqh4"]
 [ext_resource type="PackedScene" uid="uid://c53eum4ytt0xr" path="res://imported/addons/asset_manager/ui/preview_panel/preview_panel.tscn" id="6_wvjpn"]
-[ext_resource type="PackedScene" path="res://imported/addons/asset_manager/ui/add_dialog/add_dialog.tscn" id="7_2420v"]
+[ext_resource type="PackedScene" uid="uid://bbfb03tyq00k6" path="res://imported/addons/asset_manager/ui/add_dialog/add_dialog.tscn" id="7_2420v"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0fbkt"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
-bg_color = Color(0.10787, 0.10787, 0.10787, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 7
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ynx2q"]
+content_margin_left = 7.5
+content_margin_top = 7.5
+content_margin_right = 7.5
+content_margin_bottom = 7.5
+bg_color = Color(0.0856595, 0.0927749, 0.09983, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ajbqt"]
 content_margin_left = 12.0
@@ -60,7 +60,7 @@ layout_mode = 2
 
 [node name="Toolbar" parent="MarginContainer/RootVBox" unique_id=1573731861 instance=ExtResource("3_vf2d4")]
 layout_mode = 2
-theme_override_constants/margin_bottom = 8
+theme_override_constants/margin_bottom = 5
 
 [node name="MainSplit" type="HSplitContainer" parent="MarginContainer/RootVBox" unique_id=1402146168]
 layout_mode = 2
@@ -69,7 +69,7 @@ split_offsets = PackedInt32Array(250)
 split_offset = 250
 
 [node name="Sidebar" parent="MarginContainer/RootVBox/MainSplit" unique_id=336908300 instance=ExtResource("4_hv5vg")]
-custom_minimum_size = Vector2(340, 0)
+custom_minimum_size = Vector2(212.5, 0)
 layout_mode = 2
 
 [node name="ContentSplit" type="HSplitContainer" parent="MarginContainer/RootVBox/MainSplit" unique_id=369771524]
@@ -81,11 +81,12 @@ split_offset = 400
 [node name="CenterPanel" parent="MarginContainer/RootVBox/MainSplit/ContentSplit" unique_id=1752283180 instance=ExtResource("5_ogqh4")]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_0fbkt")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ynx2q")
 
 [node name="PreviewPanel" parent="MarginContainer/RootVBox/MainSplit/ContentSplit" unique_id=527330579 instance=ExtResource("6_wvjpn")]
 custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ajbqt")
 theme_override_styles/panel = SubResource("StyleBoxFlat_ajbqt")
 
 [node name="FolderDialog" type="FileDialog" parent="." unique_id=193031342]
@@ -95,18 +96,18 @@ ok_button_text = "Select Current Folder"
 file_mode = 2
 access = 2
 
-[node name="AddFileDialog" type="FileDialog" parent="."]
+[node name="AddFileDialog" type="FileDialog" parent="." unique_id=633330641]
 title = "Add assets"
 size = Vector2i(900, 650)
 ok_button_text = "Open"
 file_mode = 0
 access = 2
 
-[node name="AddDialog" parent="." instance=ExtResource("7_2420v")]
+[node name="AddDialog" parent="." unique_id=1928580932 instance=ExtResource("7_2420v")]
 
 [node name="ProjectSettingsDialog" parent="." unique_id=1566484091 instance=ExtResource("2_mxsfc")]
 
-[node name="DropTypeMenu" type="PopupMenu" parent="."]
+[node name="DropTypeMenu" type="PopupMenu" parent="." unique_id=878349879]
 
 [node name="TagContextMenu" type="PopupMenu" parent="." unique_id=1685252106]
 item_count = 1

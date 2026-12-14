@@ -14,7 +14,7 @@ layout_mode = 2
 tooltip_text = "Hide sidebar"
 text = "|<"
 
-[node name="AddButton" type="MenuButton" parent="HBox"]
+[node name="AddButton" type="MenuButton" parent="HBox" unique_id=818933987]
 layout_mode = 2
 tooltip_text = "Add assets"
 text = "Add"

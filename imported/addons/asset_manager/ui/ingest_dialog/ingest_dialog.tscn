@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cgkhf3xox5sob"]
 
 [ext_resource type="Script" uid="uid://ch6v335btdvsi" path="res://imported/addons/asset_manager/ui/ingest_dialog/ingest_dialog.gd" id="1_dxfhp"]
 [ext_resource type="PackedScene" path="res://imported/addons/asset_manager/ui/shared/vendor_picker/vendor_picker.tscn" id="2_34hsr"]
 
-[node name="IngestDialog" type="ConfirmationDialog"]
+[node name="IngestDialog" type="ConfirmationDialog" unique_id=284146003]
 title = "Send to Asset Manager"
 ok_button_text = "Send"
 script = ExtResource("1_dxfhp")
 
-[node name="VBox" type="VBoxContainer" parent="."]
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1402675370]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -18,24 +18,23 @@ offset_right = -8.0
 offset_bottom = -8.0
 theme_override_constants/separation = 8
 
-[node name="NameLabel" type="Label" parent="VBox"]
+[node name="NameLabel" type="Label" parent="VBox" unique_id=588318184]
 layout_mode = 2
 text = "Folder name"
 
-[node name="NameEdit" type="LineEdit" parent="VBox"]
+[node name="NameEdit" type="LineEdit" parent="VBox" unique_id=859466493]
 layout_mode = 2
 
-[node name="ErrorLabel" type="Label" parent="VBox"]
+[node name="ErrorLabel" type="Label" parent="VBox" unique_id=1493459482]
 visible = false
 layout_mode = 2
 
-[node name="VendorLabel" type="Label" parent="VBox"]
+[node name="VendorLabel" type="Label" parent="VBox" unique_id=437098160]
 layout_mode = 2
 text = "Vendor"
 
-[node name="VendorOption" parent="VBox" instance=ExtResource("2_34hsr")]
+[node name="VendorOption" parent="VBox" unique_id=375996971 instance=ExtResource("2_34hsr")]
 layout_mode = 2
 
-[node name="DestinationLabel" type="Label" parent="VBox"]
+[node name="DestinationLabel" type="Label" parent="VBox" unique_id=1274131502]
 layout_mode = 2
-

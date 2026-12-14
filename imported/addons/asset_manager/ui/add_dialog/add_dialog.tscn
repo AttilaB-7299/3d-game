@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bbfb03tyq00k6"]
 
 [ext_resource type="Script" uid="uid://mw2c20b4q4o3" path="res://imported/addons/asset_manager/ui/add_dialog/add_dialog.gd" id="1_jviyf"]
 [ext_resource type="PackedScene" path="res://imported/addons/asset_manager/ui/shared/vendor_picker/vendor_picker.tscn" id="2_dwuef"]
 [ext_resource type="PackedScene" path="res://imported/addons/asset_manager/ui/shared/preview_carousel/preview_carousel.tscn" id="3_5nyji"]
 
-[node name="AddDialog" type="ConfirmationDialog"]
+[node name="AddDialog" type="ConfirmationDialog" unique_id=164423212]
 title = "Add"
 ok_button_text = "Add"
 script = ExtResource("1_jviyf")
 
-[node name="VBox" type="VBoxContainer" parent="."]
+[node name="VBox" type="VBoxContainer" parent="." unique_id=780814518]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -21,87 +21,88 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
 
-[node name="Carousel" parent="VBox" instance=ExtResource("3_5nyji")]
+[node name="Carousel" parent="VBox" unique_id=1876440928 instance=ExtResource("3_5nyji")]
+custom_minimum_size = Vector2(750, 0)
 layout_mode = 2
 
-[node name="NameLabel" type="Label" parent="VBox"]
+[node name="NameLabel" type="Label" parent="VBox" unique_id=1971033938]
 layout_mode = 2
 text = "Pack"
 text_overrun_behavior = 3
 
-[node name="SummaryLabel" type="Label" parent="VBox"]
+[node name="SummaryLabel" type="Label" parent="VBox" unique_id=673322745]
 layout_mode = 2
 text_overrun_behavior = 3
 
-[node name="FormatRow" type="HBoxContainer" parent="VBox"]
+[node name="FormatRow" type="HBoxContainer" parent="VBox" unique_id=1342572988]
 layout_mode = 2
 
-[node name="FormatLabel" type="Label" parent="VBox/FormatRow"]
+[node name="FormatLabel" type="Label" parent="VBox/FormatRow" unique_id=1503652003]
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 text = "Format"
 
-[node name="FormatOption" type="OptionButton" parent="VBox/FormatRow"]
+[node name="FormatOption" type="OptionButton" parent="VBox/FormatRow" unique_id=1651107890]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VariantRow" type="HBoxContainer" parent="VBox"]
+[node name="VariantRow" type="HBoxContainer" parent="VBox" unique_id=2069009930]
 layout_mode = 2
 
-[node name="VariantLabel" type="Label" parent="VBox/VariantRow"]
+[node name="VariantLabel" type="Label" parent="VBox/VariantRow" unique_id=1118211768]
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 text = "Variant"
 
-[node name="VariantOption" type="OptionButton" parent="VBox/VariantRow"]
+[node name="VariantOption" type="OptionButton" parent="VBox/VariantRow" unique_id=1264300903]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VendorRow" type="HBoxContainer" parent="VBox"]
+[node name="VendorRow" type="HBoxContainer" parent="VBox" unique_id=706105859]
 layout_mode = 2
 
-[node name="VendorLabel" type="Label" parent="VBox/VendorRow"]
+[node name="VendorLabel" type="Label" parent="VBox/VendorRow" unique_id=1759501322]
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 text = "Vendor"
 
-[node name="VendorOption" parent="VBox/VendorRow" instance=ExtResource("2_dwuef")]
+[node name="VendorOption" parent="VBox/VendorRow" unique_id=829136886 instance=ExtResource("2_dwuef")]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="NameRow" type="HBoxContainer" parent="VBox"]
+[node name="NameRow" type="HBoxContainer" parent="VBox" unique_id=1749288079]
 layout_mode = 2
 
-[node name="NameFieldLabel" type="Label" parent="VBox/NameRow"]
+[node name="NameFieldLabel" type="Label" parent="VBox/NameRow" unique_id=1708445087]
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 text = "Name  "
 
-[node name="NameEdit" type="LineEdit" parent="VBox/NameRow"]
+[node name="NameEdit" type="LineEdit" parent="VBox/NameRow" unique_id=1609478746]
 custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="NameError" type="Label" parent="VBox"]
+[node name="NameError" type="Label" parent="VBox" unique_id=1347992987]
 visible = false
 layout_mode = 2
 autowrap_mode = 3
 
-[node name="DestinationLabel" type="Label" parent="VBox"]
+[node name="DestinationLabel" type="Label" parent="VBox" unique_id=194025748]
 layout_mode = 2
 mouse_filter = 0
 text_overrun_behavior = 3
 
-[node name="WarningLabel" type="Label" parent="VBox"]
+[node name="WarningLabel" type="Label" parent="VBox" unique_id=1922259749]
 visible = false
 layout_mode = 2
 autowrap_mode = 3
 
-[node name="NewVendorDialog" type="ConfirmationDialog" parent="."]
+[node name="NewVendorDialog" type="ConfirmationDialog" parent="." unique_id=787377182]
 title = "New Vendor"
 ok_button_text = "Add"
 
-[node name="NewVendorBox" type="VBoxContainer" parent="NewVendorDialog"]
+[node name="NewVendorBox" type="VBoxContainer" parent="NewVendorDialog" unique_id=1069582904]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -110,11 +111,11 @@ offset_top = 8.0
 offset_right = -8.0
 offset_bottom = -8.0
 
-[node name="NewVendorEdit" type="LineEdit" parent="NewVendorDialog/NewVendorBox"]
+[node name="NewVendorEdit" type="LineEdit" parent="NewVendorDialog/NewVendorBox" unique_id=1863609317]
 custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 placeholder_text = "Vendor name"
 
-[node name="NewVendorError" type="Label" parent="NewVendorDialog/NewVendorBox"]
+[node name="NewVendorError" type="Label" parent="NewVendorDialog/NewVendorBox" unique_id=1774418805]
 visible = false
 layout_mode = 2

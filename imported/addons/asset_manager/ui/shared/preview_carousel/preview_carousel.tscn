@@ -1,17 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://1opr22v0l0d3"]
 
 [ext_resource type="Script" uid="uid://0f3p0vxkn7is" path="res://imported/addons/asset_manager/ui/shared/preview_carousel/preview_carousel.gd" id="1_80o8i"]
 
-[node name="PreviewCarousel" type="VBoxContainer"]
+[node name="PreviewCarousel" type="VBoxContainer" unique_id=1621163234]
 theme_override_constants/separation = 8
 script = ExtResource("1_80o8i")
 
-[node name="Hero" type="TextureRect" parent="."]
+[node name="Hero" type="TextureRect" parent="." unique_id=69009083]
 layout_mode = 2
 expand_mode = 5
 stretch_mode = 5
 
-[node name="HeroNext" type="TextureRect" parent="Hero"]
+[node name="HeroNext" type="TextureRect" parent="Hero" unique_id=1971625430]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -22,7 +22,7 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="NoPreview" type="VBoxContainer" parent="Hero"]
+[node name="NoPreview" type="VBoxContainer" parent="Hero" unique_id=1997733384]
 visible = false
 modulate = Color(1, 1, 1, 0.3)
 layout_mode = 1
@@ -36,17 +36,17 @@ grow_vertical = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="Icon" type="TextureRect" parent="Hero/NoPreview"]
+[node name="Icon" type="TextureRect" parent="Hero/NoPreview" unique_id=1307796840]
 layout_mode = 2
 size_flags_horizontal = 4
 stretch_mode = 3
 
-[node name="Caption" type="Label" parent="Hero/NoPreview"]
+[node name="Caption" type="Label" parent="Hero/NoPreview" unique_id=1078771137]
 layout_mode = 2
 text = "No preview image available"
 horizontal_alignment = 1
 
-[node name="Dots" type="HBoxContainer" parent="."]
+[node name="Dots" type="HBoxContainer" parent="." unique_id=1014743328]
 visible = false
 layout_mode = 2
 alignment = 1

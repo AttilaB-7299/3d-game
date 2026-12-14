@@ -16,26 +16,26 @@ offset_right = -8.0
 offset_bottom = -8.0
 theme_override_constants/separation = 14
 
-[node name="WorkspaceLabel" type="Label" parent="VBox"]
+[node name="WorkspaceLabel" type="Label" parent="VBox" unique_id=2658009]
 layout_mode = 2
 text = "Workspace"
 
-[node name="WorkspaceRow" type="HBoxContainer" parent="VBox"]
+[node name="WorkspaceRow" type="HBoxContainer" parent="VBox" unique_id=1306646821]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="WorkspacePathLabel" type="Label" parent="VBox/WorkspaceRow"]
+[node name="WorkspacePathLabel" type="Label" parent="VBox/WorkspaceRow" unique_id=732514469]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text_overrun_behavior = 3
 
-[node name="SwitchButton" type="Button" parent="VBox/WorkspaceRow"]
+[node name="SwitchButton" type="Button" parent="VBox/WorkspaceRow" unique_id=1702543987]
 layout_mode = 2
 tooltip_text = "Close this workspace and choose another"
 text = "Switch…"
 
-[node name="Separator" type="HSeparator" parent="VBox"]
+[node name="Separator" type="HSeparator" parent="VBox" unique_id=2085134755]
 layout_mode = 2
 
 [node name="ExportLabel" type="Label" parent="VBox" unique_id=1672060076]

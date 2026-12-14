@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bgrxw8jmdmqx"]
 
-[ext_resource type="ArrayMesh" uid="uid://b20vdfkbpeqsk" path="res://Meshes/fern.tres" id="1_2t2da"]
+[ext_resource type="ArrayMesh" uid="uid://lx42d22w8kkf" path="res://Meshes/fern.tres" id="1_2t2da"]
 
 [sub_resource type="MultiMesh" id="MultiMesh_2rcc8"]
 
