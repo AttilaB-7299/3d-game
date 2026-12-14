@@ -90,7 +90,9 @@ func _update_model_visibility() -> void:
 		return
 	var model = player.get_node_or_null("blockbench_export")
 	if model:
-		model.visible = not first_person_mode
+		player.set_model_visibility(model, not first_person_mode)
+		#player.set_visibility(not first_person_mode)
+		#model.visible = not first_person_mode
 
 
 func _physics_process(delta: float) -> void:

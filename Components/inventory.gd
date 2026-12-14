@@ -20,6 +20,10 @@ func _ready() -> void:
 ## adds item to inventory if possible. 
 ## returns true if item was added to inventory
 ## returns false otherwise
+#func drop_item(item: int):
+#	var item_to_drop = _items.get(item)
+#	item_to_drop.reparent(get_tree().current_scene)
+#	pass
 func attempt_add_item(item: Item) -> bool:
 	var null_val_index := -1
 

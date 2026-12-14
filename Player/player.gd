@@ -127,7 +127,11 @@ func attempt_pickup_item(item: Item) -> bool:
 
 	print_debug("INVENTORY FULL")
 	return false
-
+func set_model_visibility(model: Node3D, model_visible: bool):
+	model.visible = model_visible
+func set_visibility(model_visible: bool):
+	set_model_visibility(blockbench_export, model_visible)
+	pass
 func _on_health_component_die():
 	get_tree().call_deferred("reload_current_scene")
 
