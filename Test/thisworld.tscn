@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://d08e75xxf050j" path="res://Enemy/Enemy.tscn" id="1_sctia"]
 [ext_resource type="PackedScene" uid="uid://b7kw64kmr63p7" path="res://Player/Player.tscn" id="2_jdlvn"]
+[ext_resource type="Script" uid="uid://41wcnucwvepr" path="res://UI/Items/item.gd" id="3_jdlvn"]
+[ext_resource type="Texture2D" uid="uid://bvlxnrsb3t7pf" path="res://imported/icon.svg" id="4_ccgsv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sctia"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -14,6 +16,9 @@ sky_material = SubResource("ProceduralSkyMaterial_sctia")
 background_mode = 2
 sky = SubResource("Sky_jdlvn")
 glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ccgsv"]
+size = Vector3(3, 3, 3)
 
 [node name="Thisworld" type="Node3D" unique_id=722062165]
 
@@ -45,3 +50,42 @@ use_collision = true
 collision_layer = 3
 collision_mask = 3
 size = Vector3(1, 10, 25)
+
+[node name="Item" type="Area3D" parent="." unique_id=1108892410 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.16126, 4.9891453, 0)
+collision_layer = 5
+script = ExtResource("3_jdlvn")
+item_name = "Test"
+mesh = NodePath("MeshInstance3D")
+item_pickup_range = 4.0
+icon = ExtResource("4_ccgsv")
+metadata/_custom_type_script = "uid://41wcnucwvepr"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Item" unique_id=940428527]
+mesh = SubResource("BoxMesh_ccgsv")
+
+[node name="Item2" type="Area3D" parent="." unique_id=1102730621 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.16126, 4.9891453, -10.0218315)
+collision_layer = 5
+script = ExtResource("3_jdlvn")
+item_name = "Test"
+mesh = NodePath("MeshInstance3D")
+item_pickup_range = 4.0
+icon = ExtResource("4_ccgsv")
+metadata/_custom_type_script = "uid://41wcnucwvepr"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Item2" unique_id=1526781812]
+mesh = SubResource("BoxMesh_ccgsv")
+
+[node name="Item3" type="Area3D" parent="." unique_id=2103061182 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.16126, 4.9891453, -20.606644)
+collision_layer = 5
+script = ExtResource("3_jdlvn")
+item_name = "Test"
+mesh = NodePath("MeshInstance3D")
+item_pickup_range = 4.0
+icon = ExtResource("4_ccgsv")
+metadata/_custom_type_script = "uid://41wcnucwvepr"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Item3" unique_id=1281942897]
+mesh = SubResource("BoxMesh_ccgsv")

@@ -29,64 +29,67 @@ func _ready() -> void:
 func add_hidden_items():
 	for y in range(player_hidden_inv.size / inv_colls):
 		for x in range(inv_colls):
-			var panel := Panel.new()
-
-			panel.size = Vector2(60, 60)
-
-			var start_pos_x = (panel.size.x + 20) * inv_colls / 3
-			var start_pos_y = (panel.size.y + 20) * (player_hidden_inv.size / inv_colls) / 4
-
-			panel.position = Vector2(20, 20) + (panel.size + Vector2(20, 20)) * Vector2(x, y) + Vector2(start_pos_x, start_pos_y)
-			hidden_items.add_child(panel)
-
-
-			var area := Area2D.new()
-			var coll_shape := CollisionShape2D.new()
-			coll_shape.shape = RectangleShape2D.new()
-			coll_shape.shape.size = panel.size
-			coll_shape.position = panel.size / 2
-
-			panel.mouse_filter = Control.MOUSE_FILTER_PASS
-
-			add_signals_to_item(area, panel)
-
-			panel.add_child(area)
-			area.add_child(coll_shape)
+			var index = x + y * (player_hidden_inv.size / inv_colls)
+			ItemSlot.new(index , hidden_items.position + Vector2(x * 80 + 210, y * 80 + 70), hidden_items, player_hidden_inv)
 
 func add_hotbar_items():
 	for i in range(player_hotbar_inv.size):
-		var panel := Panel.new()
-		panel.size = Vector2(60, 60)
+		ItemSlot.new(i, hotbar_items.position + Vector2(i * 80 + 130, 10), hotbar_items, player_hotbar_inv)
 
-		var start_pos_x = (hotbar_items.size.x / 2) - ((panel.size.x + 20) * player_hotbar_inv.size - 20) / 2
-		var start_pos_y = 0
+class ItemSlot extends Control:
+	var ui_size := Vector2(60, 60)
+	var inv_index: int
+
+	var area: Area2D
+	var panel: Panel
+
+	func _init(_inv_index: int, disp_pos: Vector2, parent: Control, inv: Inventory) -> void:
+		self.inv_index = _inv_index
 		
-		panel.position = Vector2(20 + 460, 20) + (panel.size + Vector2(20, 20)) * Vector2(i, 0) + Vector2(start_pos_x, start_pos_y)
+		mouse_filter = Control.MOUSE_FILTER_PASS
 
-		hotbar_items.add_child(panel)
+		# panel
+		panel = Panel.new()
 
-		var area := Area2D.new()
-		var coll_shape := CollisionShape2D.new()
-		coll_shape.shape = RectangleShape2D.new()
-		coll_shape.shape.size = panel.size
-		coll_shape.position = panel.size / 2
-
+		panel.size = ui_size
+		panel.position = disp_pos
 		panel.mouse_filter = Control.MOUSE_FILTER_PASS
 
-		add_signals_to_item(area, panel)
+		add_child(panel)
+
+
+		# area
+		area = Area2D.new()
+
+		var coll_shape := CollisionShape2D.new()
+		coll_shape.shape = RectangleShape2D.new()
+		coll_shape.shape.size = ui_size
+		coll_shape.position = ui_size / 2
+
 
 		panel.add_child(area)
 		area.add_child(coll_shape)
 
-		if player_hotbar_inv.get_item(i): # TODO: add this code to hidden items
-			var curr_item: Item = player_hotbar_inv.get_item(i)
+		_add_signals()
+
+		_add_item_icon(inv)
+
+
+
+		parent.add_child(self)
+
+
+	
+	func _add_item_icon(inv: Inventory):
+		if inv.get_item(inv_index): # TODO: add this code to hidden items
+			var curr_item: Item = inv.get_item(inv_index)
 			var texture_rect := TextureRect.new()
 			texture_rect.texture = curr_item.icon
 			texture_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			texture_rect.size = panel.size - Vector2.ONE * 10
-			texture_rect.position = (panel.size - texture_rect.size) / 2
+			texture_rect.size = ui_size - Vector2.ONE * 10
+			texture_rect.position = (ui_size - texture_rect.size) / 2
 
-			var item_count := player_hotbar_inv.get_item_count(i)
+			var item_count := inv.get_item_count(inv_index)
 			var label := Label.new()
 			label.position = panel.size * 0.5 + Vector2(14, 0)
 			label.add_theme_font_size_override("font_size", 20)
@@ -95,20 +98,28 @@ func add_hotbar_items():
 
 			panel.add_child(texture_rect)
 			panel.add_child(label)
+		pass
 
-func add_signals_to_item(area: Area2D, panel: Panel):
-	area.mouse_entered.connect(func():
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(.2, .2, .2, .6)
-		sb.border_color = Color(.4, .4, .4, .6)
-		sb.border_width_left = 2
-		sb.border_width_top = 2
-		sb.border_width_right = 2
-		sb.border_width_bottom = 2
+	func _add_signals():
+		area.mouse_entered.connect(func():
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color(.2, .2, .2, .6)
+			sb.border_color = Color(.4, .4, .4, .6)
+			sb.border_width_left = 2
+			sb.border_width_top = 2
+			sb.border_width_right = 2
+			sb.border_width_bottom = 2
 
-		panel.add_theme_stylebox_override("panel", sb)
-	)
+			panel.add_theme_stylebox_override("panel", sb)
+		)
 
-	area.mouse_exited.connect(func():
-		panel.remove_theme_stylebox_override("panel")
-	)
+		area.mouse_exited.connect(func():
+			panel.remove_theme_stylebox_override("panel")
+		)
+
+
+
+
+
+
+
