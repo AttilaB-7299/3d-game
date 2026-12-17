@@ -4,7 +4,6 @@ class_name Player
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var hitbox_component: HitBoxComponent = $HitBoxComponent
 @onready var attackbox_component: AttackBoxComponent = $AttackBoxComponent
-
 @onready var state_machine: StateMachine = $StateMachine
 
 @onready var blockbench_export: Node3D = $blockbench_export
@@ -45,7 +44,6 @@ var rotation_x := 0.0
 var rotation_y := 0.0
 @onready var REALCamera = $Camera/SpringArm3D/Camera3D
 @onready var camera_pitch_pivot: Node3D = $Camera/SpringArm3D
-
 func _ready() -> void:
 	attackbox_component.enabled = false
 	add_to_group("player")

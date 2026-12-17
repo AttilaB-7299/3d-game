@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://gk3omloykoee"]
+
+[ext_resource type="Script" uid="uid://dsn30g63421y3" path="res://UI/Class/class_picker.gd" id="1_agrsg"]
+
+[node name="ClassPicker" type="Control" unique_id=595502309]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_agrsg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=281527272]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 78.0
+offset_right = 1039.0
+offset_bottom = 602.0
+alignment = 1
+
+[node name="Mage" type="Button" parent="HBoxContainer" unique_id=1142809606]
+layout_mode = 2
+text = "Mage                                 "
+
+[node name="Warrior" type="Button" parent="HBoxContainer" unique_id=575564761]
+layout_mode = 2
+text = "Warrior                                 "
+
+[node name="Rouge" type="Button" parent="HBoxContainer" unique_id=518730480]
+layout_mode = 2
+text = "Rouge                                 "
+
+[node name="Tank" type="Button" parent="HBoxContainer" unique_id=852378607]
+layout_mode = 2
+text = "Tank                                 "
+
+[connection signal="pressed" from="HBoxContainer/Mage" to="." method="_on_mage_pressed"]
+[connection signal="pressed" from="HBoxContainer/Warrior" to="." method="_on_warrior_pressed"]
+[connection signal="pressed" from="HBoxContainer/Rouge" to="." method="_on_rouge_pressed"]
+[connection signal="pressed" from="HBoxContainer/Tank" to="." method="_on_tank_pressed"]
