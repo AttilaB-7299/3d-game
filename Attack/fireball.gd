@@ -4,13 +4,12 @@ var target: Node3D
 @onready var cooldown: Timer = $Cooldown
 @onready var cooldown_ring: Control = $CooldownRing
 @onready var attack_box_component: AttackBoxComponent = $AttackBoxComponent
-func _process(delta: float) -> void:
-	life_span = timer.time_left
-	if thrown:
-		_sendProjectile(delta)
+#func _process(delta: float) -> void:
+#	life_span = timer.time_left
+#	if thrown:
+#		_sendProjectile(delta)
 func _ready() -> void:
 	timer = $Timer
-	damage = 1.0
 	size = 3.0
 	element = "Fire"
 	form = "Ball"
@@ -18,7 +17,7 @@ func _ready() -> void:
 	isAOE = false
 	speed = 40.0
 	deceleration = 1.0
-
+	attack_box_component.attack_damage = 1 + PlayerData.spell_buff
 	attack_box_component.set_collision_layer_value(4, true)
 	attack_box_component.set_collision_layer_value(5, true)
 	attack_box_component.set_collision_mask_value(4, true)

@@ -13,10 +13,10 @@ script = ExtResource("1_agrsg")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=281527272]
 layout_mode = 0
-offset_left = 108.0
-offset_top = 78.0
-offset_right = 1039.0
-offset_bottom = 602.0
+offset_left = 110.5
+offset_top = 62.0
+offset_right = 1041.5
+offset_bottom = 586.0
 alignment = 1
 
 [node name="Mage" type="Button" parent="HBoxContainer" unique_id=1142809606]

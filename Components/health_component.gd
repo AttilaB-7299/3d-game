@@ -4,7 +4,7 @@ signal current_health_changed(by: float)
 signal max_health_changed(by: float)
 signal die
 
-@export var max_health := 5.0 : set = set_max_health
+@export var max_health := 20.0 : set = set_max_health
 @onready var current_health := max_health : set = set_current_health
 
 func set_current_health(to: float):

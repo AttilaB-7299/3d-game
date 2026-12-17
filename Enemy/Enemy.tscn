@@ -71,7 +71,6 @@ shape = SubResource("SphereShape3D_vso2s")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1370151948]
 script = ExtResource("6_jd4ap")
-max_health = 2
 metadata/_custom_type_script = "uid://bu8foyn0ppobj"
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=62524198]
