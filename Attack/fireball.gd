@@ -1,11 +1,9 @@
-class_name Fireball
-extends Attack
-
-@onready var attack: DamageZone = $BasicAttack
+class_name Fireball extends Spell
 var cooldown_time = 1.0
 var target: Node3D
 @onready var cooldown: Timer = $Cooldown
 @onready var cooldown_ring: Control = $CooldownRing
+@onready var attack_box_component: AttackBoxComponent = $AttackBoxComponent
 func _process(delta: float) -> void:
 	life_span = timer.time_left
 	if thrown:
@@ -21,15 +19,13 @@ func _ready() -> void:
 	speed = 40.0
 	deceleration = 1.0
 
-	attack.set_collision_layer_value(4, true)
-	attack.set_collision_layer_value(5, true)
-	attack.set_collision_mask_value(4, true)
-	attack.set_collision_mask_value(5, true)
-	attack.set_collision_mask_value(1, true) 
-	attack.set_collision_mask_value(1, true)
-	
-	attack.damage = damage
-	
+	attack_box_component.set_collision_layer_value(4, true)
+	attack_box_component.set_collision_layer_value(5, true)
+	attack_box_component.set_collision_mask_value(4, true)
+	attack_box_component.set_collision_mask_value(5, true)
+	attack_box_component.set_collision_mask_value(1, true) 
+	attack_box_component.set_collision_mask_value(1, true)
+		
 	if target != null:
 		global_position = target.global_position
 
@@ -43,7 +39,7 @@ func makeBall():
 	var sphere_shape := SphereShape3D.new()
 	sphere_shape.radius = size / 2.0
 	collision_shape.shape = sphere_shape
-	attack.add_child(collision_shape)
+	attack_box_component.add_child(collision_shape)
 
 	var mesh_instance := MeshInstance3D.new()
 	var sphere_mesh := SphereMesh.new()
@@ -58,7 +54,7 @@ func makeBall():
 	sphere_mesh.material = mat
 
 	mesh_instance.mesh = sphere_mesh
-	attack.add_child(mesh_instance)
+	attack_box_component.add_child(mesh_instance)
 
 func time_left() -> float:
 	return timer.time_left

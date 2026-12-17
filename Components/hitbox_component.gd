@@ -8,11 +8,11 @@ signal hit(by: int)
 
 func _ready() -> void:
 	connect("area_entered" , func(area: Area3D):
-		if area is AttackBoxComponent or Attack:
+		if area is AttackBoxComponent:
 			hitbox_entered.emit(area)
 	)
 	connect("area_exited" , func(area: Area3D):
-		if area is AttackBoxComponent or Attack:
+		if area is AttackBoxComponent:
 			hitbox_exited.emit(area)
 	)
 

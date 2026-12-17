@@ -4,7 +4,7 @@ signal hitbox_entered(hitbox: HitBoxComponent)
 signal hitbox_exited(hitbox: HitBoxComponent)
 signal attack(by: int)
 
-@export var attack_damage := 1
+@export var attack_damage := 1.0
 @export var attack_cooldown: float
 
 var hitboxes_in_area: Array[HitBoxComponent]

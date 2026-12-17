@@ -1,5 +1,5 @@
-extends Node3D
-class_name Attack
+extends Node3D 
+class_name Spell
 
 var damage: float
 var size: float

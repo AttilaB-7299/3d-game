@@ -52,11 +52,11 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if first_person_mode:
-			_yaw -= event.relative.x * mouse_sensitivity
-			_pitch = clamp(_pitch - event.relative.y * mouse_sensitivity, deg_to_rad(-90), deg_to_rad(90))
+			_yaw -= event.screen_relative.x * mouse_sensitivity
+			_pitch = clamp(_pitch - event.screen_relative.y * mouse_sensitivity, deg_to_rad(-90), deg_to_rad(90))
 			camera.rotation.x = _pitch
 		else:
-			_yaw -= event.relative.x * mouse_sensitivity
+			_yaw -= event.screen_relative.x * mouse_sensitivity
 
 	if Input.is_action_just_pressed("toggle_camera"):
 		toggle_camera()
