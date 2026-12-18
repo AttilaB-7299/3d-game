@@ -47,7 +47,8 @@ var rotation_y := 0.0
 func _ready() -> void:
 	attackbox_component.enabled = false
 	attackbox_component.attack_damage = PlayerData.melee_damage
-	health_component.max_health = 20 + 5
+	health_component.max_health = 20 + PlayerData.health_buff
+	health_component.current_health = health_component.max_health
 	add_to_group("player")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 

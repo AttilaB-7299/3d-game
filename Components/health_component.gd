@@ -15,7 +15,7 @@ func set_current_health(to: float):
 	if sign(diff) == -1:
 		if current_health == 0:
 			die.emit()
-		current_health_changed.emit(diff)
+	current_health_changed.emit(diff)
 		# else:
 
 func set_max_health(to: float):
