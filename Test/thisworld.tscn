@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b7kw64kmr63p7" path="res://Player/Player.tscn" id="2_jdlvn"]
 [ext_resource type="Script" uid="uid://41wcnucwvepr" path="res://UI/Items/item.gd" id="3_jdlvn"]
 [ext_resource type="Texture2D" uid="uid://bvlxnrsb3t7pf" path="res://imported/icon.svg" id="4_ccgsv"]
+[ext_resource type="Texture2D" uid="uid://cjp83vjoti7m3" path="res://meshtextures/Doors/Door_Wood.png" id="5_bx3p5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sctia"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -81,10 +82,10 @@ mesh = SubResource("BoxMesh_ccgsv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.16126, 4.9891453, -20.606644)
 collision_layer = 5
 script = ExtResource("3_jdlvn")
-item_name = "Test"
+item_name = "Test2"
 mesh = NodePath("MeshInstance3D")
 item_pickup_range = 4.0
-icon = ExtResource("4_ccgsv")
+icon = ExtResource("5_bx3p5")
 metadata/_custom_type_script = "uid://41wcnucwvepr"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Item3" unique_id=1281942897]

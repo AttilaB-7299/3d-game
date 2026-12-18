@@ -65,3 +65,11 @@ func get_item(index: int) -> Item:
 ## gets item count at index
 func get_item_count(index: int) -> int:
 	return _item_counts.get(index)
+
+## sets the item and item ammount value at index
+func set_item(index: int, item: Item, ammount: int):
+	_items.set(index, item)
+	_item_counts.set(index, ammount)
+	item_updated.emit(item, ammount, index)
+	pass
+
