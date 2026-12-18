@@ -33,7 +33,7 @@ func load_settings() -> void:
 	if err != OK:
 		return
 	first_person_camera = config.get_value("camera", "first_person_camera", false)
-	player_class = config.get_value("player", "player_class", PlayerClass.NOTPICKED)
+	player_class = PlayerClass.NOTPICKED#config.get_value("player", "player_class", PlayerClass.NOTPICKED)
 	melee_damage = base_melee + config.get_value("melee", "buff", 0)
 	spell_buff = config.get_value("spells", "buff", 0)
 	health_buff = config.get_value("health", "buff", 0)
