@@ -17,6 +17,7 @@ func _ready() -> void:
 
 	health_component.max_health_changed.connect(func(_by: int):
 		health_bar.max_value = health_component.max_health
+		damage_bar.max_value = health_bar.max_value
 	)
 
 func _process(_delta: float) -> void:
