@@ -1,31 +1,29 @@
 extends CharacterBody3D
 class_name Player
-
-@onready var health_component: HealthComponent = $HealthComponent
-@onready var hitbox_component: HitBoxComponent = $HitBoxComponent
-@onready var attackbox_component: AttackBoxComponent = $AttackBoxComponent
-@onready var state_machine: StateMachine = $StateMachine
-
-@onready var blockbench_export: Node3D = $blockbench_export
-@onready var dev_controls: Node = $DevControls
-@onready var pivot: Node3D = $Camera
-
 @export var sens = 0.5
 @export var pitch_sensitivity: float = 0.0025
 @export var min_pitch_deg: float = -45.0
 @export var max_pitch_deg: float = 25.0
-
+@export var item_pickup_cooldown := 0.2
+@onready var health_component: HealthComponent = $HealthComponent
+@onready var hitbox_component: HitBoxComponent = $HitBoxComponent
+@onready var attackbox_component: AttackBoxComponent = $AttackBoxComponent
+@onready var state_machine: StateMachine = $StateMachine
+@onready var blockbench_export: Node3D = $blockbench_export
+@onready var dev_controls: Node = $DevControls
+@onready var pivot: Node3D = $Camera
 @onready var hotbar = $HotBar
 @onready var health_bar = $HealthBar
-
 @onready var hiddenInv: Inventory = $HiddenInv
 @onready var hotbarInv: Inventory = $HotbarInv
-
 @onready var spawn_point: Marker3D = $SpawnPoint
-
-@export var item_pickup_cooldown := 0.2
+@onready var REALCamera = $Camera/SpringArm3D/Camera3D
+@onready var camera_pitch_pivot: Node3D = $Camera/SpringArm3D
 const FIREBALL_SCENE: PackedScene = preload("res://Attack/Fireball.tscn")
-
+const pause_menu = preload("res://UI/Menu/pause_menu.tscn")
+var mouseSensitivity := 0.1
+var rotation_x := 0.0
+var rotation_y := 0.0
 var pivotx
 var pivoty
 var can_pickup_item := true:
@@ -36,14 +34,7 @@ var can_pickup_item := true:
 			can_pickup_item = true
 		else:
 			can_pickup_item = true
-
-const pause_menu = preload("res://UI/Menu/pause_menu.tscn")
-
-var mouseSensitivity := 0.1
-var rotation_x := 0.0
-var rotation_y := 0.0
-@onready var REALCamera = $Camera/SpringArm3D/Camera3D
-@onready var camera_pitch_pivot: Node3D = $Camera/SpringArm3D
+			
 func _ready() -> void:
 	attackbox_component.enabled = false
 	attackbox_component.attack_damage = PlayerData.melee_damage

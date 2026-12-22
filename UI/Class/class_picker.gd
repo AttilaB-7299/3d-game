@@ -15,16 +15,28 @@ func _process(_delta: float) -> void:
 func _on_tank_pressed() -> void:
 	PlayerData.player_class = PlayerData.PlayerClass.TANK
 	PlayerData.health_buff = 5.0
+	PlayerData.damage_buff = 0.0
+	PlayerData.spell_buff = 0.0
+	PlayerData.stealth = 0.0
 	PlayerData.save_settings()
 func _on_rouge_pressed() -> void:
 	PlayerData.player_class = PlayerData.PlayerClass.ROUGE
-	PlayerData.steath = 2.0
+	PlayerData.damage_buff = 0.0
+	PlayerData.spell_buff = 0.0
+	PlayerData.stealth = 2.0
+	PlayerData.health_buff = 0.0	
 	PlayerData.save_settings()
 func _on_warrior_pressed() -> void:
 	PlayerData.player_class = PlayerData.PlayerClass.WARRIOR
 	PlayerData.damage_buff = 6.0
+	PlayerData.spell_buff = 0.0
+	PlayerData.stealth = 0.0
+	PlayerData.health_buff = 0.0
 	PlayerData.save_settings()
 func _on_mage_pressed() -> void:
 	PlayerData.player_class = PlayerData.PlayerClass.MAGE
 	PlayerData.spell_buff = 6.0
+	PlayerData.damage_buff = 0.0
+	PlayerData.stealth = 0.0
+	PlayerData.health_buff = 0.0
 	PlayerData.save_settings()
