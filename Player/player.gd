@@ -17,7 +17,7 @@ class_name Player extends CharacterBody3D
 @onready var REALCamera = $Camera/SpringArm3D/Camera3D
 
 const FIREBALL_SCENE: PackedScene = preload("res://Attack/Fireball.tscn")
-const pause_menu = preload("res://UI/Menu/pause_menu.tscn")
+const pause_menu = preload("res://UI/Menu/PauseMenu/pause_menu.tscn")
 
 var mouseSensitivity := 0.1
 var rotation_x := 0.0

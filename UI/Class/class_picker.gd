@@ -9,7 +9,7 @@ extends Control
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if PlayerData.player_class != null && PlayerData.player_class != PlayerData.PlayerClass.NOTPICKED:
-		get_tree().change_scene_to_file("res://UI/Menu/main_menu.tscn")
+		get_tree().change_scene_to_file("res://UI/Menu/MainMenu/main_menu.tscn")
 	pass
 	
 func _on_tank_pressed() -> void:

@@ -20,7 +20,7 @@ func _on_settings_button_pressed():
 
 func _on_main_menu_button_pressed():
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://UI/Menu/main_menu.tscn")
+	get_tree().change_scene_to_file("res://UI/Menu/MainMenu/main_menu.tscn")
 
 
 func unpause_game():

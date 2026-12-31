@@ -18,7 +18,7 @@ var target: Node3D
 var caster: Node3D
 var attack_damage = damage + PlayerData.spell_buff
 @export var form_glyph: Glyph
-var modifer_glyphs = Array[Glyph]
+var modifer_glyphs: Array[Glyph]
 @export var element_glyph: Glyph
 var element = element_glyph.get_element()
 var shape: String

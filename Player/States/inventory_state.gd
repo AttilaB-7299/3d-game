@@ -2,7 +2,7 @@ extends State
 
 @onready var blockbench_export: Node3D = $"../../blockbench_export"
 
-var inventory_scene = preload("res://UI/Menu/inventory_menu.tscn")
+var inventory_scene = preload("res://UI/Menu/InventoryMenu/inventory_menu.tscn")
 var can_close_inventory := false
 
 var inventory_node
