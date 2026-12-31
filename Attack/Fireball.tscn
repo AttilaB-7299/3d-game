@@ -43,12 +43,16 @@ form_glyph = NodePath("../BallGlyph")
 element_glyph = NodePath("../FireGlyph")
 metadata/_custom_type_script = "uid://b6hm3bkw7gaty"
 
-[node name="BallGlyph" type="Node" parent="." unique_id=337681679]
+[node name="BallGlyph" type="Node" parent="." unique_id=337681679 node_paths=PackedStringArray("attack_box_component")]
 script = ExtResource("5_4hecf")
+attack_box_component = NodePath("../AttackBoxComponent")
+mat_color = Color(0.21554428, 0.5445706, 0.8458397, 1)
 metadata/_custom_type_script = "uid://c6ngq3st8n7o6"
 
-[node name="FireGlyph" type="Node2D" parent="." unique_id=1324334014]
+[node name="FireGlyph" type="Node2D" parent="." unique_id=1324334014 node_paths=PackedStringArray("area", "spell")]
 script = ExtResource("6_ocs05")
+area = NodePath("../AttackBoxComponent")
+spell = NodePath("../Spell")
 metadata/_custom_type_script = "uid://dcfccydq8c63u"
 
 [connection signal="ready" from="Timer" to="." method="_on_timer_ready"]
