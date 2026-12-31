@@ -1,10 +1,7 @@
-extends CharacterBody3D
-class_name Player
-@export var sens = 0.5
-@export var pitch_sensitivity: float = 0.0025
-@export var min_pitch_deg: float = -45.0
-@export var max_pitch_deg: float = 25.0
+class_name Player extends CharacterBody3D
+
 @export var item_pickup_cooldown := 0.2
+
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var hitbox_component: HitBoxComponent = $HitBoxComponent
 @onready var attackbox_component: AttackBoxComponent = $AttackBoxComponent
@@ -18,14 +15,16 @@ class_name Player
 @onready var hotbarInv: Inventory = $HotbarInv
 @onready var spawn_point: Marker3D = $SpawnPoint
 @onready var REALCamera = $Camera/SpringArm3D/Camera3D
-@onready var camera_pitch_pivot: Node3D = $Camera/SpringArm3D
+
 const FIREBALL_SCENE: PackedScene = preload("res://Attack/Fireball.tscn")
 const pause_menu = preload("res://UI/Menu/pause_menu.tscn")
+
 var mouseSensitivity := 0.1
 var rotation_x := 0.0
 var rotation_y := 0.0
 var pivotx
 var pivoty
+
 var can_pickup_item := true:
 	set(val):
 		if val == false:
@@ -46,15 +45,6 @@ func _ready() -> void:
 func _input(event):
 	if state_machine.current_state.state_name == "inventory":
 		return
-
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		#only apply pitch to spring arm in third-person mode
-		var camera_node: Node3D = pivot
-		if camera_node and camera_node.first_person_mode == false:
-			var pitch_delta: float = -event.relative.y * pitch_sensitivity
-			var min_rad: float = deg_to_rad(min_pitch_deg)
-			var max_rad: float = deg_to_rad(max_pitch_deg)
-			camera_pitch_pivot.rotation.x = clamp(camera_pitch_pivot.rotation.x + pitch_delta, min_rad, max_rad)
 
 	if Input.is_action_just_pressed("ability 1"):
 		var screen_center: Vector2 = get_viewport().get_visible_rect().size / 2.0
@@ -119,11 +109,13 @@ func attempt_pickup_item(item: Item) -> bool:
 
 	print_debug("INVENTORY FULL")
 	return false
+
 func set_model_visibility(model: Node3D, model_visible: bool):
 	model.visible = model_visible
+
 func set_visibility(model_visible: bool):
 	set_model_visibility(blockbench_export, model_visible)
-	pass
+
 func _on_health_component_die():
 	get_tree().call_deferred("reload_current_scene")
 

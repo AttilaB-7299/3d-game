@@ -9,6 +9,12 @@ extends Node3D
 @export var player: Player
 @onready var spring_arm: SpringArm3D = $SpringArm3D
 @onready var camera: Camera3D = $SpringArm3D/Camera3D
+# @onready var camera_pitch_pivot: Node3D = $SpringArm3D
+
+@export var sens = 0.5
+@export var pitch_sensitivity: float = 0.0025
+@export var min_pitch_deg: float = -45.0
+@export var max_pitch_deg: float = 25.0
 
 @export_group("First Person")
 @export var first_person_offset: Vector3 = Vector3(0, 1.7, 0)
@@ -57,6 +63,10 @@ func _input(event: InputEvent) -> void:
 			camera.rotation.x = _pitch
 		else:
 			_yaw -= event.screen_relative.x * mouse_sensitivity
+			var pitch_delta: float = -event.relative.y * pitch_sensitivity
+			var min_rad: float = deg_to_rad(min_pitch_deg)
+			var max_rad: float = deg_to_rad(max_pitch_deg)
+			spring_arm.rotation.x = clamp(spring_arm.rotation.x + pitch_delta, min_rad, max_rad)
 
 	if Input.is_action_just_pressed("toggle_camera"):
 		toggle_camera()
