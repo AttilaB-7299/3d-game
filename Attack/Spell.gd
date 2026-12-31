@@ -1,6 +1,5 @@
 @abstract
-extends Node3D 
-class_name Spell
+class_name Spell extends Node3D 
 
 var damage: float
 var size: float
@@ -19,6 +18,9 @@ var move_direction: Vector3 = Vector3.ZERO
 var start_position: Vector3 = Vector3.ZERO
 var life_span: float
 var timer: Timer
+
+
+
 func launch(dir: Vector3) -> void:
 	move_direction = dir.normalized()
 	current_speed = speed
