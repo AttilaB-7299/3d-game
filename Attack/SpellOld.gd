@@ -1,5 +1,5 @@
 @abstract
-class_name Spell extends Node3D 
+class_name SpellOld extends Node3D 
 
 var damage: float
 var size: float

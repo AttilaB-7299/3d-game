@@ -1,12 +1,9 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://lx42d22w8kkf"]
 
-[ext_resource type="Texture2D" uid="uid://dauw8h8u40e04" path="res://Addons/Textures/Leaves.png" id="1_jbqxd"]
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v06oo"]
 resource_name = "Leaves"
 transparency = 4
 vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("1_jbqxd")
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 0.0

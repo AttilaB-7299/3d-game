@@ -72,4 +72,3 @@ func set_item(index: int, item: Item, ammount: int):
 	_item_counts.set(index, ammount)
 	item_updated.emit(item, ammount, index)
 	pass
-

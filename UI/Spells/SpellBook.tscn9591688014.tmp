@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cah7amssofpvw"]
+
+[ext_resource type="Script" uid="uid://w7oheoebo7d6" path="res://UI/Spells/spell_book.gd" id="1_hhd08"]
+[ext_resource type="Script" uid="uid://b1bflpy5kjb7d" path="res://UI/Spells/spell_book_inventory.gd" id="1_lyf4x"]
+
+[node name="SpellBook" type="Control" unique_id=277479239]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lyf4x")
+
+[node name="Control" type="Control" parent="." unique_id=360883078]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_hhd08")

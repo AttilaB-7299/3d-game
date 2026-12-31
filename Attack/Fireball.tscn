@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dkdkc12pih5un" path="res://Attack/fireball.gd" id="1_klefn"]
 [ext_resource type="PackedScene" uid="uid://dbasrg3o87ixy" path="res://UI/Spells/CooldownRing.tscn" id="3_2irnt"]
 [ext_resource type="Script" uid="uid://coh4h88ophj2g" path="res://Components/attackbox_component.gd" id="3_lhgli"]
+[ext_resource type="Script" uid="uid://b6hm3bkw7gaty" path="res://Attack/SpellBase.gd" id="4_lhgli"]
 
 [node name="Fireball" type="Node3D" unique_id=2101515750]
 script = ExtResource("1_klefn")
@@ -26,6 +27,16 @@ script = ExtResource("3_lhgli")
 attack_damage = 0.5
 attack_cooldown = 1.0
 metadata/_custom_type_script = "uid://coh4h88ophj2g"
+
+[node name="Spell" type="Node3D" parent="." unique_id=842095818]
+script = ExtResource("4_lhgli")
+damage = 5.0
+timerMaxTime = 4.0
+size = 3.0
+projectileRange = 500.0
+speed = 30.0
+deceleration = 5.0
+metadata/_custom_type_script = "uid://b6hm3bkw7gaty"
 
 [connection signal="ready" from="Timer" to="." method="_on_timer_ready"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,4 +1,4 @@
-class_name Fireball extends Spell
+class_name Fireball extends SpellOld
 
 @onready var cooldown: Timer = $Cooldown
 @onready var cooldown_ring: Control = $CooldownRing
